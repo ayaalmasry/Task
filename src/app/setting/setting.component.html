@@ -1,0 +1,71 @@
+<div class="container py-4">
+  @if(itemValue.length === 0){
+  <div class="alert alert-danger text-center">
+    <svg class="error-icon" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px"
+      fill="#d32f2f">
+      <path
+        d="M11 15h2v2h-2zm0-8h2v6h-2zm.99-5C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z" />
+    </svg>
+    {{'noProduct'|translate}}
+    <br>
+  </div>
+  }
+  @else{
+
+  <div class="row justify-content-center g-4">
+    <div *ngFor="let room of itemValue" class="col-xl-4 col-lg-6 col-md-8">
+      <div class="room-item position-relative">
+        <div class="room-image-container">
+          <img [src]="room.header.img" [alt]="room.header.header" class="room-img">
+          <div class="room-price-badge">
+            ${{room.price}}<small>/night</small>
+          </div>
+        </div>
+
+        <div class="room-content p-4">
+          <h3 class="room-title">{{room.header.header}}</h3>
+          <p class="room-description">{{room.header.text}}</p>
+
+          <div class="room-features">
+            <div class="feature-item">
+              <i class="fas fa-user-friends"></i>
+              <span>{{room.footer.title}}</span>
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-shopping-cart"></i>
+              <span>Quantity: {{room.quantity || 1}}</span>
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-dollar-sign"></i>
+              <span>Subtotal: ${{(room.price * (room.quantity || 1)).toFixed(2)}}</span>
+            </div>
+          </div>
+
+          <div class="room-contact mt-3">
+            <p class="contact-description">{{room.footer.description}}</p>
+            <div class="phone-number">
+              <i class="fas fa-phone-alt"></i>
+              {{room.footer.contactInfo}}
+            </div>
+          </div>
+
+
+
+          <button class="btn btn-danger btn-sm position-absolute" style="top: 10px; right: 10px; z-index: 10;"
+            (click)="removeFromCart(getItemId(room))" title="Remove from cart">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="alert alert-danger text-center mt-4">
+    {{'totalP' | translate}}:{{totalPrice}}
+  </div>
+
+
+  <button class="btn-book-now w-100 mt-3" routerLink="/order">
+    {{'orderProduct'| translate}}
+  </button>
+  }
+</div>

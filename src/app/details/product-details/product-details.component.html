@@ -1,0 +1,203 @@
+
+@if (product; as productData) {
+<div class="product-details-container">
+  
+ 
+  <div class="navigation-header">
+    <button mat-button class="back-button" (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+      Back to Products
+    </button>
+  </div>
+
+
+  <div class="main-content">
+    
+   
+    <div class="gallery-section">
+      <div class="main-image-container">
+        <img [src]="productData.images[0]" 
+             [alt]="productData.title" 
+             class="main-image">
+      </div>
+      
+    
+      @if (productData.images.length > 1) {
+      <div class="thumbnails-container">
+        @for (image of productData.images; track image; let i = $index) {
+        <div class="thumbnail-item" 
+             (click)="selectImage(image)">
+          <img [src]="image" 
+               [alt]="productData.title + ' thumbnail ' + (i + 1)" 
+               class="thumbnail-image">
+        </div>
+        }
+      </div>
+      }
+    </div>
+
+   
+    <div class="info-section">
+      
+    
+      <div class="product-header">
+        <h1 class="product-title">{{ productData.title }}</h1>
+        <div class="category-badge">
+          <mat-chip color="primary" selected>
+            <mat-icon>category</mat-icon>
+            {{ productData.category }}
+          </mat-chip>
+        </div>
+      </div>
+
+     
+      <div class="rating-section">
+        <div class="rating-stars">
+          @for (star of getStarArray(productData.rating); track star) {
+          <span class="star">{{ star }}</span>
+          }
+        </div>
+        <span class="rating-value">({{ productData.rating }})</span>
+      </div>
+
+     
+      <div class="description-section">
+        <p class="product-description">{{ productData.description }}</p>
+      </div>
+
+     
+      <div class="pricing-section">
+        <div class="price-container">
+          <span class="current-price">{{ productData.price }} {{ productData.currency }}</span>
+          @if (productData.discountPercentage) {
+          <span class="original-price">
+            {{ calculateOriginalPrice(productData.price, productData.discountPercentage) }} {{ productData.currency }}
+          </span>
+          }
+        </div>
+        @if (productData.discountPercentage) {
+        <div class="discount-badge">
+          <span class="discount-text">-{{ productData.discountPercentage }}% OFF</span>
+        </div>
+        }
+      </div>
+
+      
+      <div class="stock-section">
+        @if (productData.stock > 0) {
+        <div class="stock-status in-stock">
+          <mat-icon>check_circle</mat-icon>
+          <span>In Stock ({{ productData.stock }})</span>
+        </div>
+        } @else {
+        <div class="stock-status out-of-stock">
+          <mat-icon>cancel</mat-icon>
+          <span>Out of Stock</span>
+        </div>
+        }
+      </div>
+
+     
+      <div class="actions-section">
+        <button mat-raised-button 
+                color="primary" 
+                class="add-to-cart-btn"
+                (click)="addToCart()" 
+                [disabled]="productData.stock === 0">
+          <mat-icon>shopping_cart</mat-icon>
+          @if (productData.stock > 0) {
+            Add to Cart
+          } @else {
+            Out of Stock
+          }
+        </button>
+        
+        <button mat-stroked-button 
+                color="primary" 
+                class="buy-now-btn"
+                (click)="buyNow()" 
+                [disabled]="productData.stock === 0">
+          <mat-icon>flash_on</mat-icon>
+          Buy Now
+        </button>
+      </div>
+
+    
+      <div class="additional-info">
+        @for (infoItem of additionalInfo; track infoItem.icon) {
+        <div class="info-item">
+          <mat-icon>{{ infoItem.icon }}</mat-icon>
+          <span>{{ infoItem.text }}</span>
+        </div>
+        }
+      </div>
+
+    </div>
+  </div>
+
+
+  @if (relatedProducts.length > 0) {
+  <div class="related-products-section">
+    <div class="section-header">
+      <h2 class="section-title">Related Products</h2>
+      <p class="section-subtitle">More from {{ productData.category }} category</p>
+    </div>
+    
+    <div class="related-products-grid">
+      @for (relatedProduct of relatedProducts; track relatedProduct.id) {
+      <mat-card class="related-product-card"
+                (click)="viewRelatedProduct(relatedProduct)">
+        
+        <div class="card-image-container">
+          <img [src]="relatedProduct.images[0]" 
+               [alt]="relatedProduct.title" 
+               class="card-image">
+          <div class="card-overlay">
+            <button mat-icon-button class="quick-view-btn">
+              <mat-icon>visibility</mat-icon>
+            </button>
+          </div>
+        </div>
+        
+        <mat-card-content class="card-content">
+          <h3 class="card-title">{{ relatedProduct.title }}</h3>
+          
+          <div class="card-rating">
+            <div class="rating-mini">
+              <span class="star">⭐</span>
+              <span class="rating-value">{{ relatedProduct.rating }}</span>
+            </div>
+          </div>
+          
+          <div class="card-price">
+            <span class="price">{{ relatedProduct.price }} {{ relatedProduct.currency }}</span>
+          </div>
+        </mat-card-content>
+        
+        <mat-card-actions class="card-actions">
+          <button mat-icon-button 
+                  color="primary" 
+                  class="add-btn"
+                  (click)="$event.stopPropagation(); addToCart(relatedProduct)">
+            <mat-icon>add_shopping_cart</mat-icon>
+          </button>
+          <button mat-icon-button 
+                  class="favorite-btn"
+                  (click)="$event.stopPropagation(); toggleFavorite(relatedProduct)">
+            <mat-icon>favorite_border</mat-icon>
+          </button>
+        </mat-card-actions>
+      </mat-card>
+      }
+    </div>
+  </div>
+  }
+
+</div>
+} @else {
+<ng-template #loadingTemplate>
+  <div class="loading-container">
+    <p>Loading product details...</p>
+  </div>
+</ng-template>
+}

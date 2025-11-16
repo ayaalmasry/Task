@@ -1,0 +1,210 @@
+<div class="dashboard-layout" [class.sidebar-collapsed]="isSidebarCollapsed">
+
+    <!-- Top Navigation Bar -->
+    <nav class="top-navbar">
+        <div class="navbar-content">
+
+            <!-- Sidebar Toggle Button -->
+            <button class="sidebar-toggle" (click)="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <!-- Brand -->
+            <div class="navbar-brand">
+                <h2>Bazarna Admin</h2>
+            </div>
+
+            <!-- Right Side Items -->
+            <div class="navbar-actions">
+
+                <!-- Theme Toggle -->
+                <button class="nav-action-btn" (click)="toggleTheme()"
+                    [title]="themeService.isDarkMode() ? 'الوضع النهاري' : 'الوضع الليلي'">
+                    <i class="fas" [class.fa-sun]="themeService.isDarkMode()"
+                        [class.fa-moon]="!themeService.isDarkMode()"></i>
+                </button>
+
+                <!-- Notifications -->
+                <div class="dropdown">
+                    <button class="nav-action-btn dropdown-toggle" data-bs-toggle="dropdown">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end">
+                        <h6 class="dropdown-header">الإشعارات</h6>
+                        <a class="dropdown-item" href="#">طلب جديد #1234</a>
+                        <a class="dropdown-item" href="#">منتج نفذ من المخزون</a>
+                        <a class="dropdown-item" href="#">تقييم جديد</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item text-center" href="#">عرض الكل</a>
+                    </div>
+                </div>
+
+                <!-- User Menu -->
+                <div class="dropdown">
+                    <button class="user-menu-btn dropdown-toggle" data-bs-toggle="dropdown">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span class="user-name">{{ userName }}</span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end">
+                        <a class="dropdown-item" routerLink="/admin/profile">
+                            <i class="fas fa-user me-2"></i>الملف الشخصي
+                        </a>
+                        <a class="dropdown-item" routerLink="/admin/settings">
+                            <i class="fas fa-cog me-2"></i>الإعدادات
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item text-danger" (click)="logout()">
+                            <i class="fas fa-sign-out-alt me-2"></i>تسجيل الخروج
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-content">
+
+            <!-- User Info -->
+            <div class="user-info">
+                <div class="user-avatar-large">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="user-details" *ngIf="!isSidebarCollapsed">
+                    <h6 class="user-name">{{ userName }}</h6>
+                    <span class="user-role">مدير النظام</span>
+                </div>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item" *ngFor="let item of menuItems">
+
+                        <!-- Menu Item with Children -->
+                        <div *ngIf="hasChildren(item)" class="nav-group">
+                            <a class="nav-link" [class.active]="isMenuItemActive(item)" data-bs-toggle="collapse"
+                                [attr.data-bs-target]="'#submenu-' + item.title">
+                                <i class="nav-icon {{ item.icon }}"></i>
+                                <span class="nav-text" *ngIf="!isSidebarCollapsed">{{ item.title }}</span>
+                                <i class="fas fa-chevron-down arrow" *ngIf="!isSidebarCollapsed"></i>
+                                <span class="badge bg-primary" *ngIf="item.badge && !isSidebarCollapsed">
+                                    {{ item.badge }}
+                                </span>
+                            </a>
+
+                            <!-- Submenu -->
+                            <div class="collapse submenu" [id]="'submenu-' + item.title"
+                                [class.show]="isMenuItemActive(item)">
+                                <ul class="nav-list">
+                                    <li class="nav-item" *ngFor="let child of item.children">
+                                        <a class="nav-link sub-link" [routerLink]="child.route"
+                                            routerLinkActive="active" [class.active]="currentRoute === child.route">
+                                            <i class="nav-icon {{ child.icon }}"></i>
+                                            <span class="nav-text" *ngIf="!isSidebarCollapsed">{{ child.title }}</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Single Menu Item -->
+                        <a *ngIf="!hasChildren(item)" class="nav-link" [routerLink]="item.route"
+                            routerLinkActive="active" [class.active]="currentRoute === item.route">
+                            <i class="nav-icon {{ item.icon }}"></i>
+                            <span class="nav-text" *ngIf="!isSidebarCollapsed">{{ item.title }}</span>
+                            <span class="badge bg-primary" *ngIf="item.badge && !isSidebarCollapsed">
+                                {{ item.badge }}
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-wrapper">
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <h3 class="page-title">لوحة التحكم</h3>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a routerLink="/dashboard">الرئيسية</a></li>
+                        <li class="breadcrumb-item active">لوحة التحكم</li>
+                    </ol>
+                </nav>
+            </div>
+
+            <!-- Stats Cards -->
+
+            @if(showHeader){
+            <div class="row stats-cards">
+                @for(status of statusCard; track status; let i = $index) {
+                <div class="col-xl-3 col-lg-6 col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-icon" [class]="getIconClass(i)">
+                            <i [class]="status.icon"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4>{{status.h}}</h4>
+                            <span>{{status.span}}</span>
+                        </div>
+                    </div>
+                </div>
+                }
+            </div>
+
+            <!-- Charts and Tables Section -->
+            <div class="row mt-4">
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title">مبيعات الشهر</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-placeholder">
+                                <ngx-charts-bar-vertical [view]="[400, 350]" [results]="monthlySales"
+                                    [showXAxisLabel]="true" [showYAxisLabel]="true" [yAxis]="true" [xAxis]="true"
+                                    xAxisLabel="الشهور" yAxisLabel="المبيعات (ألف)" [gradient]="true"
+                                    [roundEdges]="false" [showDataLabel]="true">
+                                </ngx-charts-bar-vertical>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title">آخر الطلبات</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="orders-list">
+                                <div class="order-item" *ngFor="let order of [1,2,3,4,5]">
+                                    <div class="order-info">
+                                        <strong>طلب #100{{order}}</strong>
+                                        <span>${{order * 50}}</span>
+                                    </div>
+                                    <small class="text-muted">منذ {{order}} ساعة</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            }
+
+            <!-- Router Outlet for Nested Routes -->
+            <router-outlet></router-outlet>
+
+        </div>
+    </main>
+</div>

@@ -1,0 +1,15 @@
+{
+  "id": "p-001",
+  "title": "Sample Product",
+  "slug": "sample-product",
+  "description": "Product description",
+  "price": 99.99,
+  "currency": "USD",
+  "images": ["images/img/product06.png"],
+  "category": "electronics",
+  "rating": 4.3,
+  "stock": 12,
+  "type":"new",
+  "attributes": { "color": ["red"], "size": ["M"] },
+  "reviews": [{ "user": "Adam", "rating": 5, "comment": "Excellent!" }]
+}

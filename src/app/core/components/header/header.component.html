@@ -1,0 +1,123 @@
+<nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container-fluid">
+    <div class="contact-info">
+      @for (item of contactItems; track item.icon) {
+      <div class="contact-item">
+        <i class="{{item.icon}}"></i>
+        <span>{{item.text}}</span>
+      </div>
+      }
+    </div>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <div class="social-icons ms-auto">
+        @for (social of socialIcon; track social.icon) {
+        <a href="#" class="social-icon {{social.class}}">
+          <i class="{{social.icon}}"></i>
+        </a>
+        }
+      </div>
+    </div>
+  </div>
+</nav>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light background p-3">
+  <div class="container-fluid item">
+    <a class="navbar-brand h1 display-1 logo" routerLink="/home">Bazarna</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <ul class="navbar-nav ms-auto">
+
+        @for(item of getTranslatedItems(); track item.key) {
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="item.path" routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }" aria-current="page">
+            {{item.name}}
+          </a>
+        </li>
+        }
+
+
+        <li class="nav-item">
+          <a class="nav-link position-relative" routerLink="/setting" role="button">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="ms-1">{{ 'header.cart' | translate }}</span>
+            <!-- @if (cartItemCount() > 0) {
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+              {{cartItemCount()}}
+            </span>
+            } -->
+          </a>
+        </li>
+
+
+        <li class="nav-item">
+          <a class="nav-link theme-toggle" (click)="toggleTheme()" role="button" style="cursor: pointer;"
+            [title]="getThemeTooltip()">
+            <i class="{{getThemeIcon()}}"></i>
+          </a>
+        </li>
+
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-globe"></i>
+            <span class="ms-1">{{getCurrentLanguageName()}}</span>
+          </a>
+          <ul class="dropdown-menu">
+            <li>
+              <a class="dropdown-item" (click)="switchLanguage('en')">
+                <i class="fas fa-language me-2"></i>English
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" (click)="switchLanguage('ar')">
+                <i class="fas fa-language me-2"></i>العربية
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        @if (!isLoggedIn()) {
+        <li class="nav-item">
+          <button class="btn btn-dark text-white p-2 ms-2" routerLink="/signUp">
+            {{ 'header.signup' | translate }}
+          </button>
+        </li>
+        } @else {
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" id="navbarDropdown" role="button" data-bs-toggle="dropdown"
+            aria-expanded="false">
+            <i class="fas fa-user-circle me-1"></i>
+            {{ getUserName() }}
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <li>
+              <a class="dropdown-item" routerLink="/profile">
+                <i class="fas fa-user me-2"></i>{{ 'header.profile' | translate }}
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/setting">
+                <i class="fas fa-cog me-2"></i>{{ 'header.settings' | translate }}
+              </a>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li>
+              <a class="dropdown-item text-danger " (click)="logOut()">
+                <i class="fas fa-sign-out-alt me-2"></i>{{ 'header.logout' | translate }}
+              </a>
+            </li>
+          </ul>
+        </li>
+        }
+      </ul>
+    </div>
+  </div>
+</nav>

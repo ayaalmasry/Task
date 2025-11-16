@@ -1,0 +1,32 @@
+<div class="container">
+    <h1 class="heading">{{title |translate}}</h1>
+    <div class="parentBox">
+        <div class="text-section">
+            <p>
+                {{'about.start' | translate}}
+            </p>
+            <br>
+            <p>{{'about.par' | translate}}</p>
+            <mat-divider></mat-divider>
+            <p>
+                {{'about.header' | translate}}
+            </p>
+            <br>
+            <p>{{'about.text' | translate}}</p>
+        </div>
+        <div class="image-section">
+            <div class="image-box">
+                <img src="images/arrivals/arrivals3.png" alt="">
+                <img src="images/arrivals/arrivals3.png" alt="">
+            </div>
+
+            <div class="image-box">
+                <img src="images/arrivals/arrivals2.png" alt="">
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<app-product [Product]="'product.title' | translate" />

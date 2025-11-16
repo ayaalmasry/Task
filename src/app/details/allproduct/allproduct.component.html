@@ -1,0 +1,153 @@
+<div class="container">
+    <h1 class="heading">{{allProductsTitle}}</h1>
+
+    @if(!showItem){
+    <div class="filters-section">
+        <div class="filter-row">
+
+            <div class="filter-group">
+                <label class="filter-label">Price Range</label>
+                <div class="price-range">
+                    <span class="price-min">{{filters.priceRange.min}} {{visibleProducts[0]?.currency || 'USD'}}</span>
+                    <span class="price-separator">-</span>
+                    <span class="price-max">{{filters.priceRange.max}} {{visibleProducts[0]?.currency || 'USD'}}</span>
+                </div>
+                <div class="slider-container">
+
+                    <mat-slider min="0" [max]="maxProductPrice" step="1" 
+                        class="price-range-slider">
+                        <input matSliderStartThumb [value]="filters.priceRange.min"
+                            (valueChange)="onMinPriceChange($event)">
+                        <input matSliderEndThumb [value]="filters.priceRange.max"
+                            (valueChange)="onMaxPriceChange($event)">
+                    </mat-slider>
+                </div>
+            </div>
+
+
+            <div class="filter-group">
+                <label class="filter-label">Minimum Rating</label>
+                <div class="rating-filter">
+                    <button *ngFor="let star of [1,2,3,4,5]" class="rating-btn"
+                        [class.active]="filters.minRating === star"
+                        (click)="filters.minRating = filters.minRating === star ? 0 : star; applyFilters()">
+                        ⭐ {{star}}+
+                    </button>
+                </div>
+            </div>
+
+
+            <div class="filter-group">
+                <label class="filter-label">Category</label>
+                <mat-form-field appearance="outline" class="category-select">
+                    <mat-select [(value)]="filters.category" (selectionChange)="applyFilters()">
+                        <mat-option value="">All Categories</mat-option>
+                        <mat-option *ngFor="let category of categories" [value]="category">
+                            {{category}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+        </div>
+
+
+        <div class="sorting-row">
+            <div class="results-count">
+                Showing {{filteredCount}} of {{allProducts.length}} products
+            </div>
+
+            <div class="sort-controls">
+                <mat-form-field appearance="outline" class="sort-select">
+                    <mat-label>Sort by</mat-label>
+                    <mat-select [(value)]="filters.sortBy" (selectionChange)="applyFilters()">
+                        <mat-option *ngFor="let option of sortOptions" [value]="option.value">
+                            {{option.label}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <button mat-icon-button class="sort-order-btn" (click)="toggleSortOrder()"
+                    [title]="filters.sortOrder === 'asc' ? 'Ascending' : 'Descending'">
+                    <mat-icon>
+                        {{filters.sortOrder === 'asc' ? 'arrow_upward' : 'arrow_downward'}}
+                    </mat-icon>
+                </button>
+
+                <button mat-stroked-button class="reset-btn" (click)="resetFilters()">
+                    <mat-icon>refresh</mat-icon>
+                    Reset
+                </button>
+            </div>
+        </div>
+    </div>
+    }
+    <div class="products-grid">
+        <mat-card *ngFor="let product of visibleProducts" class="product-card" >
+            <div class="product-image">
+                <img mat-card-image [src]="product.images[0]" [alt]="product.title" (click)="viewProductDetails(product)">
+                <div class="product-badge" *ngIf="product.rating >= 4.5">
+                    ⭐ Top Rated
+                </div>
+            </div>
+
+            <mat-card-content class="product-content">
+                <h3 class="product-title">{{product.title}}</h3>
+                <p class="product-description">{{product.description}}</p>
+
+                <div class="product-meta">
+                    <mat-chip-listbox>
+                        <mat-chip color="primary" selected>
+                            {{product.category}}
+                        </mat-chip>
+                    </mat-chip-listbox>
+
+                    <div class="rating">
+                        <span class="rating-stars">⭐</span>
+                        <span class="rating-value">{{product.rating}}</span>
+                    </div>
+                </div>
+            </mat-card-content>
+
+            <mat-card-actions class="product-footer">
+                <span class="product-price">{{product.price}} {{product.currency}}</span>
+                @if(!showItem){
+
+                    <button mat-raised-button color="primary" class="add-to-cart-btn" (click)="addToCart(product)">
+                        {{'addtocart' | translate}}
+                    </button>
+                }
+                 @if(showItem){
+
+                    <button mat-raised-button color="primary" class="add-to-cart-btn" (click)="deleteProduct(product.id)">
+                       {{'delete-product'| translate}}
+                    </button>
+                }
+            </mat-card-actions>
+        </mat-card>
+    </div>
+
+
+    <mat-paginator [length]="filteredProducts.length" [pageSize]="pageSize" [pageIndex]="pageIndex"
+        [pageSizeOptions]="pageSizeOptions" (page)="onPageChange($event)" aria-label="Select page"
+        class="custom-paginator">
+    </mat-paginator>
+
+    @if(filteredProducts.length === 0){
+    <div class="no-results">
+        <mat-icon>search_off</mat-icon>
+        <h3>No products found</h3>
+        <p>Try adjusting your filters to see more results.</p>
+        <button mat-raised-button color="primary" (click)="resetFilters()">
+            Reset All Filters
+        </button>
+    </div>
+
+    }
+</div>
+
+
+
+@if(!showItem){
+
+<app-testimonials [tesimonialsTitle]="'reviews' | translate" />
+}

@@ -1,0 +1,53 @@
+<div class="container">
+  <h1 class="heading">{{Product}}</h1>
+
+  <div class="group-headers-row">
+    <h2 *ngFor="let group of productGroups | keyvalue" class="group-title" [class.active]="activeGroup === group.key"
+      (click)="activeGroup = group.key">
+      {{ getTranslationKey(group.key) | translate }}
+    </h2>
+  </div>
+
+  <div class="groups-container">
+    <div *ngFor="let group of productGroups | keyvalue" class="group-content"
+      [class.active]="activeGroup === group.key">
+
+      <div class="products-section">
+        <!-- Previos BTn -->
+        <button class="nav-button prev-button" [class.disabled]="!hasPrevious(group.key)" (click)="previous(group.key)"
+          [disabled]="!hasPrevious(group.key)">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+
+        <!-- Grid Product -->
+        <div class="products-grid">
+          <div class="product-item" *ngFor="let product of getVisibleProducts(group.key)">
+            <img [src]="product.images[0]" alt="{{ product.title }}" />
+            <h3>{{ product.title }}</h3>
+            <p>{{ product.price }} {{ product.currency }}</p>
+            <div class="rating">
+              <span class="stars">⭐</span>
+              <span class="rating-value">{{ product.rating }}</span>
+            </div>
+          </div>
+        </div>
+        <!-- Next Btn -->
+        <button class="nav-button next-button" [class.disabled]="!hasNext(group.key)" (click)="next(group.key)"
+          [disabled]="!hasNext(group.key)">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+      </div>
+
+      <!-- paginator Page -->
+      <div class="pagination-indicator" *ngIf="getTotalPages(group.key) > 1">
+        <span class="page-info">
+          {{ getCurrentPage(group.key) }} / {{ getTotalPages(group.key) }}
+        </span>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<app-allproduct [allProductsTitle]="'allProduct.title' | translate"></app-allproduct>

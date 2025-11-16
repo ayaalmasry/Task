@@ -1,0 +1,70 @@
+<div class="container">
+
+    <h1 class="heading">Login</h1>
+    <div class="card">
+        <div class="parentBox">
+            <div class="contact-section">
+                <div class="contact-box">
+                    <div class="btnLogin">
+                        <!-- <button type="submit" class="Btn-display1 btnLoginB" (click)="signUp()">
+                            Sign Up
+                        </button> -->
+
+                        <button type="submit" class="Btn-display1 btnLoginB" (click)="signIn()">
+                            Sign In
+                        </button>
+
+                    </div>
+                    
+                    @if(successMessage) {
+                    <div class="alert alert-success">
+                        {{successMessage}}
+                    </div>
+                    }
+                   
+                    @if(errorMessage) {
+                    <div class="alert alert-danger">
+                        {{errorMessage}}
+                    </div>
+                    }
+                    <form [formGroup]="SignUpForm" (ngSubmit)="onSubmit()">
+                        @for(item of getVisibleFormItem(); track item.name) {
+                        <div class="form-group">
+                            <label [for]="item.name" class="form-label">{{item.label}}</label>
+                            <input [type]="item.type" [id]="item.name" [formControlName]="item.name"
+                                class="form-control" [class.email-field]="item.designPattern === 'email'"
+                                [class.is-invalid]="isFieldValid(item.name)" [placeholder]="item.placeholder">
+
+                            @if(isFieldValid(item.name)) {
+                            <div class="validation-text">
+                                @if(SignUpForm.get(item.name)?.errors?.['required']) {
+                                This Field is Required
+                                }
+                                @if(SignUpForm.get(item.name)?.errors?.['email']) {
+                                This pattern not equal email pattern
+                                }
+                                @if(SignUpForm.get(item.name)?.errors?.['passwordMismatch'] && item.name ===
+                                'confirmPassword') {
+                                Passwords do not match
+                                }
+                            </div>
+                            }
+                        </div>
+                        }
+
+
+                        @if(SignUpForm.errors?.['passwordMismatch'] && SignUpForm.get('confirmPassword')?.touched) {
+                        <div class="validation-text global-error">
+                            Passwords do not match
+                        </div>
+                        }
+
+                        <button type="submit" class="Btn-display1 btnFooter" [disabled]="SignUpForm.invalid">
+                            {{signUpValue ? 'Sign Up' :'Sign In'}}
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

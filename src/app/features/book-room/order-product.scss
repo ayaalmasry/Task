@@ -1,0 +1,270 @@
+.booking-card {
+  background-color: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  margin-top: 30px;
+  border: none;
+}
+
+.form-title {
+  color: #2c3e50;
+  margin-bottom: 25px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.8rem;
+}
+
+.btn-book {
+  background-color: #3498db;
+  border: none;
+  padding: 12px 30px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  min-width: 200px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  &:disabled {
+    background-color: #bdc3c7;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.form-label {
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: #34495e;
+}
+
+.form-control,
+.form-select {
+  border: 2px solid #ecf0f1;
+  border-radius: 8px;
+  padding: 10px 15px;
+  transition: all 0.3s ease;
+
+  &:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+  }
+
+  &.is-invalid {
+    border-color: #e74c3c;
+  }
+}
+
+.invalid-feedback {
+  font-size: 0.875rem;
+  margin-top: 5px;
+}
+
+// تصميم متجاوب
+@media (max-width: 768px) {
+  .booking-card {
+    padding: 20px;
+    margin-top: 20px;
+  }
+
+  .form-title {
+    font-size: 1.5rem;
+  }
+
+  .btn-book {
+    min-width: 150px;
+    padding: 10px 20px;
+  }
+}
+
+// book-room.component.scss
+.booking-card {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    padding: 2.5rem;
+    border: 1px solid #e8e8e8;
+}
+
+.form-title {
+    color: #2c3e50;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+}
+
+// Payment Section Styles
+.payment-section {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 1px solid #e9ecef;
+}
+
+.payment-title {
+    color: #2c3e50;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+}
+
+.payment-options {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.payment-option-card {
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    padding: 1rem;
+    transition: all 0.3s ease;
+    background: white;
+    margin: 0;
+
+    &:hover {
+        border-color: #667eea;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-check-input {
+        margin-top: 0.5rem;
+        
+        &:checked {
+            background-color: #667eea;
+            border-color: #667eea;
+        }
+    }
+
+    .form-check-label {
+        width: 100%;
+        cursor: pointer;
+    }
+}
+
+.payment-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.payment-icon {
+    font-size: 1.5rem;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    
+    &.cash-icon {
+        background: linear-gradient(135deg, #28a745, #20c997);
+        color: white;
+    }
+    
+    &.electronic-icon {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+    }
+}
+
+.payment-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.payment-method {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 1rem;
+}
+
+.payment-desc {
+    color: #6c757d;
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+}
+
+// Electronic Payment Details
+.electronic-payment-details {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 2px solid #667eea;
+    animation: fadeIn 0.3s ease;
+
+    .form-control {
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        padding: 0.75rem;
+        transition: all 0.3s ease;
+
+        &:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+    }
+}
+
+
+// Responsive Design
+@media (max-width: 768px) {
+    .booking-card {
+        padding: 1.5rem;
+        margin: 1rem;
+    }
+
+    .payment-options {
+        gap: 0.75rem;
+    }
+
+    .payment-content {
+        gap: 0.75rem;
+    }
+
+    .payment-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+
+    .Btn-display1 {
+        width: 100%;
+        padding: 0.875rem 2rem;
+    }
+}
+
+// Animations
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// Form Validation Styles
+.is-invalid {
+    border-color: #dc3545 !important;
+    
+    &:focus {
+        box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25) !important;
+    }
+}
+
+.invalid-feedback {
+    display: block;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}

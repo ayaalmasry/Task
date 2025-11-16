@@ -1,0 +1,12 @@
+<div class="container">
+    <h1 class="heading">{{tesimonialsTitle}}</h1>
+    <div class="parentBox">
+        @for(item of itemList; track item.id) {
+        <div class="testimonial-item">
+            <img [src]="item.img" [alt]="item.name || 'Customer'">
+            <p>{{item.text}}</p>
+
+        </div>
+        }
+    </div>
+</div>

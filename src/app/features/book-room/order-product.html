@@ -1,0 +1,125 @@
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            <div class="booking-card">
+                <h2 class="form-title">{{'orderNow' | translate}}</h2>
+
+                <form [formGroup]="orderingForm" (ngSubmit)="onSubmit()">
+                    <div class="row">
+                        @for (field of formItem; track field.name) {
+                        <div class="col-md-6 mb-3">
+                            <label [for]="field.name" class="form-label">
+                                {{ field.label }}
+                                @if (field.validation === 'required') {
+                                <span class="text-danger">*</span>
+                                }
+                            </label>
+
+                        
+                            @if (field.type === 'text' || field.type === 'email' || field.type === 'tel') {
+                            <input [id]="field.name" [type]="field.type" class="form-control"
+                                [class.is-invalid]="isFieldInvalid(field.name)" [formControlName]="field.name"
+                                [placeholder]="field.placeholder">
+                            }
+
+
+
+
+
+                            @if (field.type === 'number') {
+                            <input [id]="field.name" [type]="field.type" class="form-control"
+                                [class.is-invalid]="isFieldInvalid(field.name)" [formControlName]="field.name"
+                                [placeholder]="field.placeholder">
+                            }
+
+                            @if (isFieldInvalid(field.name)) {
+                            <div class="invalid-feedback">
+                                @if (orderingForm.get(field.name)?.errors?.['required']) {
+                                {{ field.label }} مطلوب
+                                }
+                                @if (orderingForm.get(field.name)?.errors?.['email']) {
+                                البريد الإلكتروني غير صالح
+                                }
+                                @if (orderingForm.get(field.name)?.errors?.['pattern']) {
+                                {{ field.label }} غير صالح
+                                }
+                            </div>
+                            }
+                        </div>
+                        }
+                    </div>
+
+                   
+                    <div class="payment-section mt-4">
+                        <h5 class="payment-title">{{'PaymentMethod' |translate}}</h5>
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="payment-options">
+                                    <div class="form-check payment-option-card" (click)="onPaymentMethodChange('cash')">
+                                        <input class="form-check-input" type="radio" name="paymentMethod"
+                                            id="cashPayment" value="cash" [checked]="selectedPaymentMethod === 'cash'">
+                                        <label class="form-check-label" for="cashPayment">
+                                            <div class="payment-content">
+                                                <i class="fas fa-money-bill-wave payment-icon cash-icon"></i>
+                                                <div class="payment-text">
+                                                    <span class="payment-method">Cash Payment</span>
+                                                    <small class="payment-desc">Pay when you arrive at the hotel</small>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check payment-option-card"
+                                        (click)="onPaymentMethodChange('electronic')">
+                                        <input class="form-check-input" type="radio" name="paymentMethod"
+                                            id="electronicPayment" value="electronic"
+                                            [checked]="selectedPaymentMethod === 'electronic'">
+                                        <label class="form-check-label" for="electronicPayment">
+                                            <div class="payment-content">
+                                                <i class="fas fa-credit-card payment-icon electronic-icon"></i>
+                                                <div class="payment-text">
+                                                    <span class="payment-method">Electronic Payment</span>
+                                                    <small class="payment-desc">Secure online payment</small>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Electronic Payment Details -->
+                        <div class="electronic-payment-details mt-4" *ngIf="showElectronicDetails">
+                            <div class="row">
+                                <div class="col-12 mb-3">
+                                    <label for="cardNumber" class="form-label">Card Number</label>
+                                    <input type="text" class="form-control" id="cardNumber"
+                                        placeholder="1234 5678 9012 3456" maxlength="19">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="expiryDate" class="form-label">Expiry Date</label>
+                                    <input type="text" class="form-control" id="expiryDate" placeholder="MM/YY"
+                                        maxlength="5">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="cvv" class="form-label">CVV</label>
+                                    <input type="text" class="form-control" id="cvv" placeholder="123" maxlength="3">
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label for="cardHolder" class="form-label">Card Holder Name</label>
+                                    <input type="text" class="form-control" id="cardHolder" placeholder="John Doe">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button type="submit" class="Btn-display1" [disabled]="orderingForm.invalid">
+                            {{'orderNow' | translate}}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
